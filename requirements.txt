@@ -1,0 +1,6 @@
+﻿streamlit
+pandas
+playwright
+python-dotenv
+pypdf
+requests
