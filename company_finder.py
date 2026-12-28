@@ -8,6 +8,7 @@ from urllib.parse import quote_plus
 from dotenv import load_dotenv
 from google import genai
 from playwright.sync_api import sync_playwright
+from resiliencia_bots import executar_com_retry
 
 try:
     from ai_matcher import MEU_PERFIL
@@ -112,7 +113,7 @@ def buscar_empresas():
                     f"?keywords={quote_plus(termo)}"
                 )
                 print(f"\n--> Buscando empresas para: '{termo}'")
-                page.goto(url_busca, wait_until="domcontentloaded", timeout=60000)
+                executar_com_retry(lambda: page.goto(url_busca, wait_until="domcontentloaded", timeout=60000), tentativas=2, espera_base_seg=3.0)
                 pausa_humana(4, 7)
 
                 page.mouse.wheel(0, 700)

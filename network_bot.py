@@ -87,6 +87,9 @@ def pausa_humana(min_s: int = PAUSA_MIN_SEG, max_s: int = PAUSA_MAX_SEG):
     time.sleep(random.uniform(min_s, max_s))
 
 
+from resiliencia_bots import CooldownPerfis
+_cooldown_convites = CooldownPerfis(ttl_segundos=3600.0)
+
 def conectar_db():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
@@ -182,6 +185,9 @@ def salvar_contato(conn, empresa_id, nome: str, cargo: str, url_perfil: str, sta
 def enviar_convite_pessoa(page, conn, empresa_id, nome_empresa: str, url_perfil: str, nome: str, cargo: str) -> bool:
     if not url_perfil_valida(url_perfil) or not nome_perfil_valido(nome):
         return False
+    if url_perfil and _cooldown_convites.bloqueado(url_perfil):
+        registrar_log(conn, f"Pulando por cooldown: {url_perfil}", "INFO")
+        return "COOLDOWN"
     existe = conn.execute("SELECT 1 FROM contatos WHERE linkedin_url = ?", (url_perfil,)).fetchone()
     if existe:
         registrar_log(conn, f"Perfil já abordado anteriormente: {nome}")

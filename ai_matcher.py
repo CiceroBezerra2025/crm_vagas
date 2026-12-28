@@ -7,6 +7,12 @@ from google import genai
 
 load_dotenv()
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+from resiliencia_bots import executar_com_retry
+
+def _erro_ia_transitorio(exc: Exception) -> bool:
+    msg = str(exc).upper()
+    return any(k in msg for k in ('503', 'UNAVAILABLE', '429', 'TIMEOUT'))
+
 DB_PATH = "crm_vagas.db"
 
 # ================= EDITE COM O SEU PERFIL =================
