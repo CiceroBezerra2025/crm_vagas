@@ -260,6 +260,8 @@ def enviar_convite_pessoa(page, conn, empresa_id, nome_empresa: str, url_perfil:
             return True
         registrar_log(conn, f"Nenhum modal abriu e botão não virou 'Pendente' para {nome} @ {nome_empresa}", nivel="WARNING")
     except Exception as e:
+        if url_perfil:
+            _cooldown_convites.registrar_falha(url_perfil)
         registrar_log(conn, f"Erro ao enviar convite para {nome} ({nome_empresa}): {e}", nivel="ERROR")
     return False
 
@@ -300,6 +302,8 @@ def buscar_e_conectar_pessoas(page, conn, empresa_id, nome_empresa: str):
                     enviados += 1
                     pausa_humana(5, 10)
         except Exception as e:
+            if url_perfil:
+                _cooldown_convites.registrar_falha(url_perfil)
             registrar_log(conn, f"Erro na busca de contatos para '{termo}': {e}", nivel="ERROR")
 
 
