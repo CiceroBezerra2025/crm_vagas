@@ -23,3 +23,5 @@ debug_*.png
 venv/
 __pycache__/
 *.pyc
+
+!.env.example

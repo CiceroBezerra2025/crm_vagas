@@ -1,34 +1,105 @@
-﻿# CRM Vagas & Networking LinkedIn
+# CRM Vagas
 
-Automação completa de busca de vagas, triagem com IA, networking direcionado no LinkedIn e follow-up pós-aceite, com painel web em **Streamlit** e execução agendada no Windows.
+Sistema completo para gest?o, triagem e acompanhamento de candidaturas de emprego, constru?do em Python com **Streamlit** e **SQLite**.
 
-## Instalação Rápida (Windows)
+O projeto conta com um fluxo de **onboarding autom?tico (out-of-the-box)**: ao clonar o reposit?rio e executar a aplica??o pela primeira vez, o usu?rio ? guiado pela configura??o inicial sem precisar criar tabelas ou editar arquivos manualmente.
 
-1. Baixe ou clone este repositório.
-2. Abra o **PowerShell** na pasta do projeto e execute:
-   `powershell -ExecutionPolicy Bypass -File .\install.ps1`
-3. O instalador criará a pasta padrão `C:\crm_vagas`, configurará o ambiente virtual Python, instalará o Playwright/Chromium, criará o banco `crm_vagas.db` e registrará a tarefa agendada **`CRM_Vagas_LinkedIn`** (08:00 às 20:00).
+---
 
-## Primeiros Passos (Configuração Guiada)
+## Principais Funcionalidades
 
-Após instalar, abra o painel executando `abrir_painel.bat` (ou acesse `http://localhost:8501`):
+- **Onboarding guiado (3 etapas):** Configura??o inicial direto na interface web antes de liberar o painel principal.
+- **Painel de controle (CRM):** Acompanhamento centralizado do status das vagas e candidaturas.
+- **Revis?o manual de vagas:** Interface dedicada para validar, aprovar ou descartar oportunidades coletadas.
+- **Gest?o de vagas externas:** Cadastro e acompanhamento de vagas fora do fluxo autom?tico.
+- **Inicializa??o segura:** O sistema inicia normalmente mesmo com o banco de dados zerado ou ainda inexistente, sem erros de execu??o.
+- **Privacidade por padr?o:** Dados sens?veis, credenciais e arquivos pessoais ficam isolados localmente e protegidos pelo `.gitignore`.
 
-1. **Login no LinkedIn:** vá em **Monitor de Robôs** → clique em **Renovar Login no LinkedIn**, faça login/2FA no Chrome, feche a janela e clique em **Testar Login do LinkedIn Agora**.
-2. **Inteligência Artificial:** vá em **Configurações de IA**, selecione o provedor desejado (`Gemini`, `OpenAI`, `Anthropic` ou `Ollama`), informe sua chave de API e salve.
-   * Dependências extras de cada IA podem ser instaladas sob demanda em `requirements_ai/<provedor>.txt`.
-3. **Perfil e Mensagens:** configure seu perfil (`curriculo.pdf` / `Profile.csv`), cargos e cidades em **Perfil** e personalize os templates em **Mensagens**.
-4. **Empresas-alvo:** cadastre as empresas que deseja seguir e abordar na aba **Empresas & Follow**.
+---
 
-## Fluxo Automático do Ciclo (`rodar_tudo_auto.bat`)
+## Pr?-requisitos
 
-1. `job_finder.py` — Busca novas vagas por cargo e localidade.
-2. `job_recomendadas_finder.py` — Coleta vagas recomendadas pelo LinkedIn.
-3. `ai_matcher.py` + `ai_router.py` — Avalia aderência com IA (com retry e fallback em erros `503`/`429`).
-4. `job_apply_bot.py` — Candidatura nas vagas aprovadas.
-5. `network_bot.py` — Segue empresas-alvo e convida recrutadores/gestores.
-6. `network_sugestoes_bot.py` — Envia convites pelas sugestões do LinkedIn (`/mynetwork/grow/`).
-7. `followup_bot.py` — Monitora aceites e envia mensagem pós-aceite.
+- **Python 3.10+** instalado
+- **Git** instalado
+- **Google Chrome** (utilizado para automa??o/perfil de navega??o)
 
-## Segurança
+---
 
-Nunca envie para o GitHub os arquivos `.env`, `crm_vagas.db`, `chrome_profile/`, `curriculo.pdf`, `Profile.csv` ou logs. Todos já estão protegidos no `.gitignore`.
+## Instala??o Passo a Passo
+
+### 1. Clone o reposit?rio
+
+```bash
+git clone [https://github.com/CiceroBezerra2025/crm_vagas.git](https://github.com/CiceroBezerra2025/crm_vagas.git)
+cd crm_vagas
+```
+
+### 2. Crie e ative o ambiente virtual
+
+**Windows (PowerShell):**
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
+
+**Linux / macOS:**
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 3. Instale as depend?ncias
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Inicie a aplica??o
+
+```bash
+streamlit run app_crm.py
+```
+
+O sistema ser? aberto automaticamente no navegador em `http://localhost:8501`.
+
+> **Dica:** Caso a porta `8501` j? esteja em uso, especifique outra porta:
+> ```bash
+> streamlit run app_crm.py --server.port 8510
+> ```
+
+---
+
+## Fluxo de Onboarding (Primeiro Uso)
+
+Na primeira execu??o (quando `ONBOARDING_CONCLUIDO` n?o est? definido como `1` no arquivo `.env`), o sistema exibe automaticamente o **Guia de Configura??o Inicial**:
+
+1. **Login no LinkedIn:** Conex?o e salvamento do perfil local do navegador (`chrome_profile/`).
+2. **Configura??o da IA:** Defini??o das chaves e par?metros no arquivo `.env`.
+3. **Consolida??o do Perfil:** Envio e integra??o das fontes de dados profissionais (ex.: curr?culo em PDF e exporta??o `Profile.csv`).
+
+Ao concluir as 3 etapas e clicar em **Confirmar**, a p?gina ? recarregada automaticamente e o usu?rio ? redirecionado para o painel principal do CRM, pronto para o primeiro ciclo de coleta.
+
+---
+
+## Seguran?a e Arquivos Locais
+
+Os arquivos abaixo **n?o** s?o versionados no GitHub (est?o listados no `.gitignore`):
+
+- `.env` (chaves de API e estado do onboarding)
+- `crm_vagas.db` (banco de dados local SQLite)
+- `curriculo.pdf`, `Profile.csv` e `perfil_consolidado.txt` (dados pessoais)
+- `chrome_profile/` (sess?o local do navegador)
+
+---
+
+## Estrutura B?sica do Projeto
+
+```text
+crm_vagas/
+??? app_crm.py          # Aplica??o principal (Streamlit) e roteamento do CRM
+??? onboarding_ui.py    # Interface e controle do fluxo de onboarding
+??? .env.example        # Modelo de vari?veis de ambiente
+??? requirements.txt    # Depend?ncias Python do projeto
+??? .gitignore          # Prote??o contra versionamento de dados sens?veis
+??? README.md           # Documenta??o do reposit?rio
+```
