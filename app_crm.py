@@ -1,4 +1,4 @@
-﻿import sqlite3
+import sqlite3
 from datetime import datetime
 import pandas as pd
 import streamlit as st
@@ -16,11 +16,6 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-from onboarding_ui import renderizar_onboarding
-if not renderizar_onboarding():
-    st.stop()
-
-
 DB_PATH = "crm_vagas.db"
 
 
@@ -31,10 +26,7 @@ def get_conn():
 
 def carregar_dados(query: str) -> pd.DataFrame:
     with get_conn() as conn:
-        try:
-            return pd.read_sql_query(query, conn)
-        except Exception:
-            return pd.DataFrame()
+        return pd.read_sql_query(query, conn)
 
 
 def atualizar_status_vaga(vaga_id: int, novo_status: str, registrar_data_candidatura: bool = False):
@@ -227,24 +219,12 @@ if menu == "📊 Visão Geral":
 
 # 2. REVISÃO MANUAL DE VAGAS
 elif menu == "🧐 Revisão Manual de Vagas":
-    try:
-        render_revisao_manual_vagas()
-    except Exception as e:
-        if "no such table" in str(e).lower():
-            st.info("Nenhuma vaga cadastrada ainda. Execute o primeiro ciclo de coleta para liberar a revis?o manual.")
-        else:
-            raise
+    render_revisao_manual_vagas()
 
 
 # 3. VAGAS EXTERNAS (MANUAL)
 elif menu == "🌐 Vagas Externas (Manual)":
-    try:
-        render_vagas_externas()
-    except Exception as e:
-        if "no such table" in str(e).lower():
-            st.info("Nenhuma vaga externa cadastrada ainda. O banco de dados ser? criado no primeiro ciclo ou cadastro.")
-        else:
-            raise
+    render_vagas_externas()
 
 
 # 4. EMPRESAS & FOLLOW
@@ -334,5 +314,3 @@ elif menu == "📜 Logs do Robô":
         )
         df_filtrado = df_logs[df_logs["nivel"].isin(nivel_filtro)]
         st.dataframe(df_filtrado, use_container_width=True, hide_index=True)
-
-

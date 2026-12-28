@@ -1,4 +1,4 @@
-@echo off
+﻿@echo off
 chcp 65001 >nul
 cd /d "C:\crm_vagas"
 
@@ -29,8 +29,11 @@ powershell -NoProfile -Command "Get-CimInstance Win32_Process | Where-Object { $
 if exist job_recomendadas_finder.py "%PY%" job_recomendadas_finder.py >> logs_agendador.txt 2>&1
 "%PY%" -c "import ai_matcher; ai_matcher.avaliar_vagas_novas()" >> logs_agendador.txt 2>&1
 "%PY%" job_apply_bot.py >> logs_agendador.txt 2>&1
+if exist company_finder.py "%PY%" company_finder.py >> logs_agendador.txt 2>&1
+"%PY%" -c "import ai_matcher; ai_matcher.avaliar_empresas_novas()" >> logs_agendador.txt 2>&1
 if exist network_bot.py "%PY%" network_bot.py >> logs_agendador.txt 2>&1
 if exist network_sugestoes_bot.py "%PY%" network_sugestoes_bot.py >> logs_agendador.txt 2>&1
 if exist followup_bot.py "%PY%" followup_bot.py >> logs_agendador.txt 2>&1
+
 echo [%date% %time%] === CICLO FINALIZADO === >> logs_agendador.txt
 exit /b 0

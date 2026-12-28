@@ -1,27 +1,25 @@
-﻿# Segredos e dados pessoais
 .env
-config_crm.json
-curriculo.pdf
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+__pycache__/
+*.py[cod]
+_backups/
+backups/
+backup_etapas_*/
+chrome_profile/
+venv/
+.venv/
+logs_*.txt
+*.bak
+*.log
+*.png
+*.pdf
+*.zip
+Connections*.csv
 Profile.csv
 perfil_consolidado.txt
-
-# Banco de dados e sessao do navegador
-crm_vagas.db
-chrome_profile/
-
-# Logs e debug
-logs_agendador.txt
-*.log
-debug_*.png
-
-# Backups e compactados
-*.bak*
-*_old*
-*.zip
-
-# Python / venv
-venv/
-__pycache__/
-*.pyc
-
-!.env.example
+*_old*.py
+*_bak_*.py
+_bloco_ui_sincronismo.py
