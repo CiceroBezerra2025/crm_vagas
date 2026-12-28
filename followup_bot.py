@@ -6,6 +6,9 @@ from pathlib import Path
 from datetime import datetime
 from playwright.sync_api import sync_playwright
 
+from resiliencia_bots import CooldownPerfis
+_cooldown_chat = CooldownPerfis(ttl_segundos=3600.0)
+
 # ================= CONFIGURAÇÕES =================
 BASE_DIR = Path(__file__).parent
 DB_PATH = BASE_DIR / "crm_vagas.db"
@@ -143,6 +146,9 @@ def verificar_e_enviar_mensagem(page, conn, contato) -> bool:
             "div[role='textbox'][contenteditable='true']"
         ).last
         if caixa_chat.count() == 0 or not caixa_chat.is_visible():
+            _chave_chat = str(nome).strip().lower()
+            if _chave_chat:
+                _cooldown_chat.registrar_falha(_chave_chat)
             registrar_log(conn, f"Janela de chat não abriu para {nome} @ {empresa_nome}", nivel="WARNING")
             return False
         caixa_chat.click(force=True)
