@@ -1,36 +1,36 @@
 # CRM Vagas
 
-Sistema completo para gest?o, triagem e acompanhamento de candidaturas de emprego, constru?do em Python com **Streamlit** e **SQLite**.
+Sistema completo para gestão, triagem e acompanhamento de candidaturas de emprego, construído em Python com **Streamlit** e **SQLite**.
 
-O projeto conta com um fluxo de **onboarding autom?tico (out-of-the-box)**: ao clonar o reposit?rio e executar a aplica??o pela primeira vez, o usu?rio ? guiado pela configura??o inicial sem precisar criar tabelas ou editar arquivos manualmente.
+O projeto conta com um fluxo de **onboarding automático (out-of-the-box)**: ao clonar o repositório e executar a aplicação pela primeira vez, o usuário é guiado pela configuração inicial sem precisar criar tabelas ou editar arquivos manualmente.
 
 ---
 
 ## Principais Funcionalidades
 
-- **Onboarding guiado (3 etapas):** Configura??o inicial direto na interface web antes de liberar o painel principal.
+- **Onboarding guiado (3 etapas):** Configuração inicial direto na interface web antes de liberar o painel principal.
 - **Painel de controle (CRM):** Acompanhamento centralizado do status das vagas e candidaturas.
-- **Revis?o manual de vagas:** Interface dedicada para validar, aprovar ou descartar oportunidades coletadas.
-- **Gest?o de vagas externas:** Cadastro e acompanhamento de vagas fora do fluxo autom?tico.
-- **Inicializa??o segura:** O sistema inicia normalmente mesmo com o banco de dados zerado ou ainda inexistente, sem erros de execu??o.
-- **Privacidade por padr?o:** Dados sens?veis, credenciais e arquivos pessoais ficam isolados localmente e protegidos pelo `.gitignore`.
+- **Revisão manual de vagas:** Interface dedicada para validar, aprovar ou descartar oportunidades coletadas.
+- **Gestão de vagas externas:** Cadastro e acompanhamento de vagas fora do fluxo automático.
+- **Inicialização segura:** O sistema inicia normalmente mesmo com o banco de dados zerado ou ainda inexistente, sem erros de execução.
+- **Privacidade por padrão:** Dados sensíveis, credenciais e arquivos pessoais ficam isolados localmente e protegidos pelo `.gitignore`.
 
 ---
 
-## Pr?-requisitos
+## Pré-requisitos
 
 - **Python 3.10+** instalado
 - **Git** instalado
-- **Google Chrome** (utilizado para automa??o/perfil de navega??o)
+- **Google Chrome** (utilizado para automação/perfil de navegação)
 
 ---
 
-## Instala??o Passo a Passo
+## Instalação Passo a Passo
 
-### 1. Clone o reposit?rio
+### 1. Clone o repositório
 
 ```bash
-git clone [https://github.com/CiceroBezerra2025/crm_vagas.git](https://github.com/CiceroBezerra2025/crm_vagas.git)
+git clone https://github.com/CiceroBezerra2025/crm_vagas.git
 cd crm_vagas
 ```
 
@@ -48,21 +48,21 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-### 3. Instale as depend?ncias
+### 3. Instale as dependências
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Inicie a aplica??o
+### 4. Inicie a aplicação
 
 ```bash
 streamlit run app_crm.py
 ```
 
-O sistema ser? aberto automaticamente no navegador em `http://localhost:8501`.
+O sistema será aberto automaticamente no navegador em `http://localhost:8501`.
 
-> **Dica:** Caso a porta `8501` j? esteja em uso, especifique outra porta:
+> **Dica:** Caso a porta `8501` já esteja em uso, especifique outra porta:
 > ```bash
 > streamlit run app_crm.py --server.port 8510
 > ```
@@ -71,35 +71,35 @@ O sistema ser? aberto automaticamente no navegador em `http://localhost:8501`.
 
 ## Fluxo de Onboarding (Primeiro Uso)
 
-Na primeira execu??o (quando `ONBOARDING_CONCLUIDO` n?o est? definido como `1` no arquivo `.env`), o sistema exibe automaticamente o **Guia de Configura??o Inicial**:
+Na primeira execução (quando `ONBOARDING_CONCLUIDO` não está definido como `1` no arquivo `.env`), o sistema exibe automaticamente o **Guia de Configuração Inicial**:
 
-1. **Login no LinkedIn:** Conex?o e salvamento do perfil local do navegador (`chrome_profile/`).
-2. **Configura??o da IA:** Defini??o das chaves e par?metros no arquivo `.env`.
-3. **Consolida??o do Perfil:** Envio e integra??o das fontes de dados profissionais (ex.: curr?culo em PDF e exporta??o `Profile.csv`).
+1. **Login no LinkedIn:** Conexão e salvamento do perfil local do navegador (`chrome_profile/`).
+2. **Configuração da IA:** Definição das chaves e parâmetros no arquivo `.env`.
+3. **Consolidação do Perfil:** Envio e integração das fontes de dados profissionais (ex.: currículo em PDF e exportação `Profile.csv`).
 
-Ao concluir as 3 etapas e clicar em **Confirmar**, a p?gina ? recarregada automaticamente e o usu?rio ? redirecionado para o painel principal do CRM, pronto para o primeiro ciclo de coleta.
+Ao concluir as 3 etapas e clicar em **Confirmar**, a página é recarregada automaticamente e o usuário é redirecionado para o painel principal do CRM, pronto para o primeiro ciclo de coleta.
 
 ---
 
-## Seguran?a e Arquivos Locais
+## Segurança e Arquivos Locais
 
-Os arquivos abaixo **n?o** s?o versionados no GitHub (est?o listados no `.gitignore`):
+Os arquivos abaixo **não** são versionados no GitHub (estão listados no `.gitignore`):
 
 - `.env` (chaves de API e estado do onboarding)
 - `crm_vagas.db` (banco de dados local SQLite)
 - `curriculo.pdf`, `Profile.csv` e `perfil_consolidado.txt` (dados pessoais)
-- `chrome_profile/` (sess?o local do navegador)
+- `chrome_profile/` (sessão local do navegador)
 
 ---
 
-## Estrutura B?sica do Projeto
+## Estrutura Básica do Projeto
 
 ```text
 crm_vagas/
-??? app_crm.py          # Aplica??o principal (Streamlit) e roteamento do CRM
-??? onboarding_ui.py    # Interface e controle do fluxo de onboarding
-??? .env.example        # Modelo de vari?veis de ambiente
-??? requirements.txt    # Depend?ncias Python do projeto
-??? .gitignore          # Prote??o contra versionamento de dados sens?veis
-??? README.md           # Documenta??o do reposit?rio
+|-- app_crm.py          # Aplicação principal (Streamlit) e roteamento do CRM
+|-- onboarding_ui.py    # Interface e controle do fluxo de onboarding
+|-- .env.example        # Modelo de variáveis de ambiente
+|-- requirements.txt    # Dependências Python do projeto
+|-- .gitignore          # Proteção contra versionamento de dados sensíveis
+`-- README.md           # Documentação do repositório
 ```
