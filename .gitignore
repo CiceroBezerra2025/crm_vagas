@@ -23,3 +23,22 @@ perfil_consolidado.txt
 *_old*.py
 *_bak_*.py
 _bloco_ui_sincronismo.pycooldown_perfis.json
+# Auxiliares locais
+adicionar_vagas_matcher.py
+aplicar_ajustes_crm.py
+atualizar_3_etapas.py
+atualizar_ciclo_bat.py
+atualizar_crm-v2.py
+atualizar_crm.py
+atualizar_perfil_3fontes.py
+atualizar_sistema.py
+atualizar_vagas.py
+config_crm.json
+configurar_automacao-v2.py
+corrigir_conectar-v2.py
+gemini-code-1798065619345.sh
+iniciar_ciclo_24x7.bat
+iniciar_robo_networking.bat
+rodar_ciclo.bat
+rodar_ciclo_vagas.bat
+rodar_tudo_auto_bak_*.bat

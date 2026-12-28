@@ -125,6 +125,10 @@ def verificar_e_enviar_mensagem(page, conn, contato) -> bool:
     empresa_nome = contato["empresa_nome"]
     status_origem = contato["status_conexao"]
     try:
+        _chave_chat = (url_perfil or str(nome)).strip().lower()
+        if _chave_chat and _cooldown_chat.bloqueado(_chave_chat):
+            registrar_log(conn, f"Cooldown ativo para {nome} @ {empresa_nome} (pulando chat)")
+            return False
         page.goto(url_perfil, wait_until="domcontentloaded", timeout=60000)
         pausa_humana(3, 6)
         topo = page.locator("main section").first
