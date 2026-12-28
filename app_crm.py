@@ -278,6 +278,14 @@ elif menu == "🤝 Recrutadores Abordados":
         st.info("Nenhum convite de conexão registrado ainda. Execute o `network_bot.py` para começar.")
     else:
         st.dataframe(df_cont, use_container_width=True, hide_index=True)
+        # --- SYNC_CSV_UI_START ---
+        try:
+            _sync_code = Path(r"C:\crm_vagas\_bloco_ui_sincronismo.py").read_text(encoding="utf-8", errors="replace")
+            exec(compile(_sync_code, "_bloco_ui_sincronismo.py", "exec"), globals(), locals())
+        except Exception as _exc_sync:
+            st.warning(f"Sincronismo CSV indisponivel: {_exc_sync}")
+        # --- SYNC_CSV_UI_END ---
+
 
 
 # 6. MENSAGENS DE CONEXÃO
